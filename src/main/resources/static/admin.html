@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin - HUGO WIFI</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    header.pana, main.pana, footer.pana { max-width: 1180px; }
+    header.pana { text-align: left; }
+    .jedwali { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid #e8e8e8; white-space: nowrap; }
+    th { color: #6b6b6b; font-weight: 650; background: #fafafa; }
+    select, textarea, input[type="number"], input[type="password"] {
+      width: 100%; padding: 13px; border: 2px solid #e3e3e3; border-radius: 10px;
+      font-size: 1rem; font-family: inherit; background: #fff;
+    }
+    input[type="email"], input[type="url"], input[type="color"] {
+      width: 100%; padding: 11px; border: 2px solid #e3e3e3; border-radius: 10px;
+      font-size: 1rem; font-family: inherit; background: #fff;
+    }
+    input[type="file"] { display: block; width: 100%; margin: 6px 0 10px; font: inherit; }
+    input[type="color"] { height: 50px; padding: 5px; }
+    .ujumbe-mafanikio { color: #18794e !important; font-weight: 650; }
+    textarea { margin-bottom: 16px; font-family: monospace; }
+    h2.nafasi { margin-top: 28px; }
+    .admin-shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: start; }
+    #sehemu-admin { background: transparent; padding: 0; margin-top: 16px; }
+    .admin-sidebar {
+      background: #fff; color: var(--maandishi); border: 1px solid #e9e5e0; border-radius: 16px;
+      padding: 16px; position: sticky; top: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    }
+    .admin-sidebar h2 { color: var(--maandishi); font-size: 1rem; margin: 2px 8px 14px; padding-bottom: 12px; border-bottom: 1px solid #eee9e4; }
+    .admin-nav { display: grid; gap: 6px; }
+    .admin-nav button, .admin-logout {
+      width: 100%; margin: 0; padding: 11px 12px; border-radius: 9px; text-align: left;
+      background: transparent; color: #555; font-size: 0.94rem; font-weight: 600; transition: background 120ms ease, color 120ms ease;
+    }
+    .admin-nav button:hover { background: #fff5ed; color: var(--machungwa-giza); }
+    .admin-nav button[aria-pressed="true"] { background: #fff0e4; color: var(--machungwa-giza); box-shadow: inset 3px 0 0 var(--machungwa); }
+    .admin-logout { margin-top: 18px; border: 1px solid #e3dfda; color: #555; text-align: center; }
+    .admin-content { min-width: 0; }
+    .admin-content > section { min-height: 290px; margin-top: 0; border: 1px solid #e9e5e0; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12); }
+    .admin-content section p { margin: 0 0 10px; }
+    .admin-content button:not(.admin-nav button) { max-width: 340px; }
+    .revenue-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+    .revenue-card { padding: 18px; border-radius: 14px; background: #fff1e6; color: #713900; }
+    .revenue-card:nth-child(2) { background: #e8f4ed; color: #175b39; }
+    .revenue-card:nth-child(3) { background: #eeeafb; color: #49318d; }
+    .revenue-card strong { display: block; font-size: clamp(1.1rem, 2.5vw, 1.7rem); overflow-wrap: anywhere; margin: 8px 0 4px; }
+    .revenue-card small { display: block; }
+    @media (max-width: 600px) { .revenue-cards { grid-template-columns: 1fr; } }
+    .package-row-actions { display: flex; gap: 8px; }
+    .package-row-actions button { width: auto; margin: 0; padding: 7px 12px; font-size: 0.85rem; }
+    .package-active-checkbox { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: var(--maandishi); }
+    #sehemu-ingia {
+      width: min(100%, 410px); margin: 44px auto 0; padding: 24px;
+      border: 1px solid #ececec; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+    }
+    #sehemu-ingia h2 { margin-bottom: 6px; font-size: 1.35rem; }
+    #sehemu-ingia .maelezo-ingia { margin: 0 0 18px; color: #6b6b6b; }
+    #sehemu-ingia form > label { margin: 12px 0 5px; }
+    #sehemu-ingia input[type="text"], #sehemu-ingia input[type="password"] {
+      height: 46px; padding: 10px 12px; border-width: 1px; border-radius: 9px;
+    }
+    #sehemu-ingia button { height: 46px; margin-top: 18px; padding: 10px; border-radius: 9px; }
+    @media (max-width: 520px) {
+      #sehemu-ingia { margin-top: 24px; padding: 20px; }
+    }
+    @media (max-width: 720px) {
+      .admin-shell { grid-template-columns: 1fr; gap: 12px; }
+      .admin-sidebar { position: static; }
+      .admin-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-nav button { text-align: center; padding: 10px 7px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="pana">
+    <h1>HUGO WIFI ADMIN</h1>
+    <p>Dashibodi ya usimamizi wa huduma</p>
+  </header>
+
+  <main class="pana">
+    <section id="sehemu-ingia" hidden>
+      <h2>Ingia</h2>
+      <p class="maelezo-ingia">Tumia akaunti yako ya msimamizi kuendelea.</p>
+      <form id="fomu-ingia">
+        <label for="jina">Jina</label>
+        <input type="text" id="jina" autocomplete="username" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" autocomplete="current-password" required>
+        <p id="kosa-ingia" class="kosa" hidden></p>
+        <button type="submit">Ingia</button>
+      </form>
+    </section>
+
+    <section id="sehemu-admin" hidden>
+      <div class="admin-shell">
+        <aside class="admin-sidebar">
+          <h2>Menyu</h2>
+          <nav class="admin-nav" aria-label="Sehemu za admin">
+            <button type="button" data-panel="panel-summary" aria-pressed="true">Muhtasari wa mapato</button>
+            <button type="button" data-panel="panel-report" aria-pressed="false">Ripoti za malipo</button>
+            <button type="button" data-panel="panel-package-analytics" aria-pressed="false">Uchambuzi wa vifurushi</button>
+            <button type="button" data-panel="panel-orders" aria-pressed="false">Oda za mwisho</button>
+            <button type="button" data-panel="panel-packages" aria-pressed="false">Vifurushi</button>
+            <button type="button" data-panel="panel-sessions" aria-pressed="false">Sessions</button>
+            <button type="button" data-panel="panel-events" aria-pressed="false">Historia ya malipo</button>
+            <button type="button" data-panel="panel-vouchers" aria-pressed="false">Vocha</button>
+            <button type="button" data-panel="panel-branding" aria-pressed="false">Muonekano wa portal</button>
+            <button type="button" data-panel="panel-promotion" aria-pressed="false">Tangazo / offer</button>
+            <button type="button" data-panel="panel-outages" aria-pressed="false">Mapengo ya huduma</button>
+          </nav>
+          <button type="button" class="admin-logout" id="kitufe-toka">Toka</button>
+        </aside>
+
+        <div class="admin-content">
+          <section class="admin-panel" id="panel-summary">
+            <h2>Muhtasari wa mapato</h2>
+            <p>Malipo ya Selcom yaliyorekodiwa kwa saa za Tanzania.</p>
+            <div class="revenue-cards">
+              <div class="revenue-card">Leo<strong id="revenue-today">—</strong><small id="payments-today"></small></div>
+              <div class="revenue-card">Wiki hii<strong id="revenue-week">—</strong><small id="payments-week"></small></div>
+              <div class="revenue-card">Mwezi huu<strong id="revenue-month">—</strong><small id="payments-month"></small></div>
+            </div>
+            <p id="revenue-vouchers"></p>
+            <p id="revenue-simulated" hidden></p>
+            <p id="revenue-status" role="status"></p>
+            <button type="button" id="refresh-revenue">Sasisha mapato</button>
+          </section>
+
+          <section class="admin-panel" id="panel-report" hidden>
+            <h2>Ripoti za malipo</h2>
+            <p>Malipo ya Selcom kwa kipindi ulichochagua, kwa saa za Tanzania.</p>
+            <form id="report-form">
+              <label for="report-from">Kuanzia tarehe</label>
+              <input type="date" id="report-from" required>
+              <label for="report-to">Mpaka tarehe</label>
+              <input type="date" id="report-to" required>
+              <button type="submit">Angalia ripoti</button>
+            </form>
+            <p id="report-status" role="status"></p>
+            <div class="revenue-cards">
+              <div class="revenue-card">Jumla ya yaliyofanikiwa<strong id="report-amount">—</strong></div>
+              <div class="revenue-card">Yaliyofanikiwa<strong id="report-paid">—</strong></div>
+              <div class="revenue-card">Yanayosubiri<strong id="report-pending">—</strong></div>
+            </div>
+            <p>Yaliyoshindikana <strong id="report-failed">—</strong> · Yaliyoisha muda <strong id="report-expired">—</strong></p>
+            <p id="report-simulated"></p>
+            <h2 class="nafasi">Orodha ya malipo</h2>
+            <p>Hadi rekodi 100 za mwisho katika kipindi. Jumla inajumuisha kipindi chote.</p>
+            <div class="jedwali">
+              <table>
+                <thead><tr><th>ID</th><th>Simu</th><th>Bei</th><th>Hali</th><th>Tarehe</th></tr></thead>
+                <tbody id="report-mwili"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel" id="panel-package-analytics" hidden>
+            <h2>Uchambuzi wa vifurushi</h2>
+            <p>Angalia matumizi ya vifurushi na mapato kwa kipindi ulichochagua.</p>
+            <form id="analytics-form">
+              <label for="analytics-from">Kuanzia tarehe</label>
+              <input type="date" id="analytics-from" required>
+              <label for="analytics-to">Mpaka tarehe</label>
+              <input type="date" id="analytics-to" required>
+              <button type="submit">Angalia uchambuzi</button>
+            </form>
+            <p id="analytics-status" role="status"></p>
+            <div class="revenue-cards">
+              <div class="revenue-card">Kinachotumika zaidi (vya kulipia)<strong id="analytics-top">—</strong></div>
+              <div class="revenue-card">Mapato ya Selcom<strong id="analytics-revenue">—</strong></div>
+              <div class="revenue-card">Matumizi ya trial<strong id="analytics-trials">—</strong></div>
+            </div>
+            <div class="jedwali">
+              <table>
+                <thead><tr><th>Kifurushi</th><th>Selcom</th><th>Vocha</th><th>Trial</th><th>Mapato</th></tr></thead>
+                <tbody id="analytics-mwili"></tbody>
+              </table>
+            </div>
+            <p>Vocha huhesabiwa kwa matumizi. Mapato yanajumuisha Selcom pekee, bila malipo ya majaribio.</p>
+          </section>
+
+          <section class="admin-panel" id="panel-orders" hidden>
+            <h2>Oda za mwisho</h2>
+            <p>Oda 50 za hivi karibuni.</p>
+            <div class="jedwali">
+              <table>
+                <thead><tr><th>ID</th><th>Simu</th><th>Kifurushi</th><th>Bei</th><th>Njia</th><th>Hali</th><th>Muda</th></tr></thead>
+                <tbody id="orders-mwili"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel" id="panel-sessions" hidden>
+            <h2>Nani ana internet</h2>
+            <div class="jedwali">
+              <table>
+                <thead><tr><th>Simu</th><th>Kifaa (MAC)</th><th>Mbps</th><th>Mwisho</th><th>Hali</th><th>Gateway</th></tr></thead>
+                <tbody id="sessions-mwili"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel" id="panel-packages" hidden>
+            <h2>Simamia vifurushi</h2>
+            <p>Weka bei, muda kwa dakika na kasi. Bei ya Tsh 0 ni trial ya bure mara moja kwa kifaa na namba ya simu.</p>
+            <form id="fomu-package">
+              <input type="hidden" id="package-id">
+              <h3 id="package-form-title">Ongeza kifurushi</h3>
+              <label for="package-name">Jina la kifurushi</label>
+              <input type="text" id="package-name" maxlength="50" placeholder="Mfano: Saa 1" required>
+
+              <label for="package-price">Bei (Tsh)</label>
+              <input type="number" id="package-price" min="0" max="1000000000" step="1" required>
+
+              <label for="package-duration">Muda (dakika)</label>
+              <input type="number" id="package-duration" min="1" max="525600" step="1" placeholder="Dakika 2 = 2" required>
+
+              <label for="package-speed">Kasi (Mbps)</label>
+              <input type="number" id="package-speed" min="1" max="10000" step="1" required>
+
+              <label class="package-active-checkbox"><input type="checkbox" id="package-active" checked> Kifurushi kiuzwe kwa wateja</label>
+              <p id="kosa-package" class="kosa" hidden></p>
+              <p id="ujumbe-package" class="ujumbe-mafanikio" role="status" hidden></p>
+              <button type="submit" id="kitufe-hifadhi-package">Hifadhi kifurushi</button>
+              <button type="button" id="kitufe-cancel-package" hidden>Ghairi uhariri</button>
+            </form>
+
+            <h2 class="nafasi">Vifurushi vyote</h2>
+            <div class="jedwali">
+              <table>
+                <thead><tr><th>Jina</th><th>Bei</th><th>Muda</th><th>Kasi</th><th>Hali</th><th>Kitendo</th></tr></thead>
+                <tbody id="packages-mwili"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel" id="panel-events" hidden>
+            <h2>Nimelipa lakini sipati internet</h2>
+            <form id="fomu-events">
+              <label for="events-simu">Namba ya simu ya mteja</label>
+              <input type="tel" id="events-simu" placeholder="0712345678" required>
+              <p id="kosa-events" class="kosa" hidden></p>
+              <button type="submit">Angalia historia ya malipo</button>
+            </form>
+            <div class="jedwali">
+              <table>
+                <thead><tr><th>Muda</th><th>Order</th><th>Hatua</th><th>Matokeo</th><th>Maelezo</th></tr></thead>
+                <tbody id="events-mwili"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel" id="panel-vouchers" hidden>
+            <h2>Tengeneza vocha</h2>
+            <form id="fomu-vocha-admin">
+              <label for="vocha-kifurushi">Kifurushi</label>
+              <select id="vocha-kifurushi"></select>
+              <label for="vocha-idadi">Idadi (1 hadi 200)</label>
+              <input type="number" id="vocha-idadi" min="1" max="200" value="10" required>
+              <p id="kosa-vocha-admin" class="kosa" hidden></p>
+              <button type="submit">Tengeneza</button>
+            </form>
+            <label for="vocha-matokeo">Vocha mpya (nakili hapa)</label>
+            <textarea id="vocha-matokeo" rows="6" readonly></textarea>
+
+            <h2 class="nafasi">Vocha za mwisho</h2>
+            <p>Orodha inaonyesha vocha 100 za hivi karibuni.</p>
+            <p>Ukifuta zilizotumika, oda na historia ya malipo vitabaki.</p>
+            <button type="button" id="kitufe-futa-vocha-zilizotumika">Futa vocha zilizotumika</button>
+            <p id="ujumbe-futa-vocha" role="status" hidden></p>
+            <div class="jedwali">
+              <table>
+                <thead><tr><th>Code</th><th>Kifurushi</th><th>Hali</th><th>Imetengenezwa</th></tr></thead>
+                <tbody id="vocha-mwili"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel" id="panel-branding" hidden>
+            <h2>Muonekano wa portal ya wateja</h2>
+            <p>Mabadiliko haya yanaonekana kwa wateja wanapofungua ukurasa wa WiFi.</p>
+            <form id="fomu-branding">
+              <label for="brand-name">Jina la biashara</label>
+              <input type="text" id="brand-name" maxlength="80" required>
+
+              <label for="brand-headline">Kichwa kikuu</label>
+              <input type="text" id="brand-headline" maxlength="120">
+
+              <label for="brand-tagline">Kauli fupi</label>
+              <input type="text" id="brand-tagline" maxlength="180">
+
+              <label for="brand-welcome">Ujumbe wa karibu</label>
+              <input type="text" id="brand-welcome" maxlength="300">
+
+              <label for="brand-phone">Namba ya msaada</label>
+              <input type="tel" id="brand-phone" maxlength="30" placeholder="Mfano: 0712345678">
+
+              <label for="brand-email">Barua pepe ya msaada</label>
+              <input type="email" id="brand-email" maxlength="254" placeholder="msaada@example.com">
+
+              <label for="brand-color">Rangi kuu</label>
+              <input type="color" id="brand-color" value="#f47b20">
+
+              <label for="brand-theme">Theme ya portal</label>
+              <select id="brand-theme">
+                <option value="classic">Classic</option>
+                <option value="aurora">Aurora</option>
+                <option value="ticket">Ticket</option>
+                <option value="vibrant">Vibrant</option>
+              </select>
+
+              <label for="brand-hero">Kiungo cha picha ya juu (HTTPS, hiari)</label>
+              <input type="url" id="brand-hero" maxlength="500" placeholder="https://...">
+
+              <h2 class="nafasi">Video ya maelekezo</h2>
+              <label for="brand-video-title">Kichwa cha video</label>
+              <input type="text" id="brand-video-title" maxlength="120" value="Jinsi ya kujiunga na HUGO WIFI">
+
+              <label for="brand-video-file">Chagua video kutoka kwenye kompyuta (MP4, WebM au OGG; hadi 200 MB)</label>
+              <input type="file" id="brand-video-file" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg">
+              <button type="button" id="kitufe-pakia-video">Pakia video</button>
+              <p id="ujumbe-pakia-video" role="status" hidden></p>
+
+              <label for="brand-video-url">Au weka kiungo cha YouTube/video (HTTPS)</label>
+              <input type="text" id="brand-video-url" maxlength="1000" placeholder="https://youtu.be/... au https://.../video.mp4">
+              <p>Baada ya kupakia video au kuweka kiungo, bonyeza Hifadhi muonekano. Kiungo tupu huonyesha kuwa video inaandaliwa.</p>
+
+              <p id="kosa-branding" class="kosa" hidden></p>
+              <p id="ujumbe-branding" role="status" hidden></p>
+              <button type="submit">Hifadhi muonekano</button>
+            </form>
+          </section>
+
+          <section class="admin-panel" id="panel-promotion" hidden>
+            <h2>Tangazo au offer</h2>
+            <p>Tangazo hai litaonekana kwa mteja kwenye portal ya WiFi.</p>
+            <form id="fomu-promotion">
+              <label><input type="checkbox" id="promo-active"> Onyesha tangazo kwa wateja</label>
+
+              <label for="promo-title">Kichwa cha offer</label>
+              <input type="text" id="promo-title" maxlength="120" placeholder="Mfano: Offer ya wiki hii">
+
+              <label for="promo-message">Maelezo mafupi</label>
+              <input type="text" id="promo-message" maxlength="300" placeholder="Mfano: Pata punguzo la kifurushi cha wiki">
+
+              <label for="promo-button">Maandishi ya kitufe (hiari)</label>
+              <input type="text" id="promo-button" maxlength="40" placeholder="Tazama offer">
+
+              <label for="promo-image-file">Pakia picha ya tangazo (PNG, JPG au WebP; hadi 10 MB)</label>
+              <input type="file" id="promo-image-file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp">
+              <button type="button" id="kitufe-pakia-promo-image">Pakia picha</button>
+              <p id="ujumbe-pakia-promo-image" role="status" hidden></p>
+
+              <label for="promo-image-url">Au kiungo cha picha ya tangazo</label>
+              <input type="text" id="promo-image-url" maxlength="1000" placeholder="https://...">
+
+              <label for="promo-link">Kiungo kinachofunguka mteja akibonyeza (hiari)</label>
+              <input type="url" id="promo-link" maxlength="1000" placeholder="https://...">
+
+              <p id="kosa-promotion" class="kosa" hidden></p>
+              <p id="ujumbe-promotion" class="ujumbe-mafanikio" role="status" hidden></p>
+              <button type="submit">Hifadhi tangazo</button>
+            </form>
+          </section>
+
+          <section class="admin-panel" id="panel-outages" hidden>
+            <h2>Mapengo ya huduma</h2>
+            <div class="jedwali">
+              <table>
+                <thead><tr><th>Ilianza</th><th>Iliisha</th><th>Maelezo</th><th>Fidia imetolewa</th></tr></thead>
+                <tbody id="outages-mwili"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pana"><p>HUGO WIFI 2026</p></footer>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+/* HATUA YA 2: CSS (muonekano).
+   Muundo wa kila rule ni:  mteuzi { sifa: thamani; }
+   Mteuzi anasema "nani", sifa inasema "nini kibadilike". */
+
+
+/* ---------- 1. RANGI ZETU (kwa mahali pamoja) ----------
+   Hizi ni "variables". Ukibadilisha rangi hapa, ukurasa mzima unabadilika. */
+:root {
+  --machungwa: #f47b20;
+  /* rangi kuu ya Halotel */
+  --machungwa-giza: #d4600a;
+  /* kitufe kikibonyezwa */
+  --machungwa-hafifu: #fff1e6;
+  /* kifurushi kilichochaguliwa */
+  --giza: #1f2023;
+  /* background ya ukurasa */
+  --kadi: #ffffff;
+  /* background ya kadi */
+  --maandishi: #222222;
+  --kijivu: #6b6b6b;
+  --mstari: #e3e3e3;
+}
+
+
+/* ---------- 2. MSINGI WA UKURASA ---------- */
+
+/* "*" inamaanisha kila kipengele.
+   border-box: upana ukijumlisha padding na border, usizidi ulivyopewa. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--giza);
+  color: var(--maandishi);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+/* Ukurasa unakaa katikati, na haupanuki sana kwenye PC */
+header,
+main,
+footer {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+
+/* ---------- 3. KICHWA ---------- */
+header {
+  padding-top: 28px;
+  padding-bottom: 8px;
+  color: #ffffff;
+}
+
+header.has-hero {
+  padding: 28px 20px 18px;
+  border-radius: 0 0 18px 18px;
+  background-image: linear-gradient(90deg, rgba(15, 28, 55, 0.78), rgba(15, 28, 55, 0.12)), var(--portal-hero-image);
+  background-size: cover;
+  background-position: center;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  color: var(--machungwa);
+}
+
+header p {
+  margin: 0;
+  color: #cfcfcf;
+}
+
+/* Kadi za portal ya mteja */
+body.customer-portal { --portal-card-color: #e7f0f3; }
+
+body.customer-portal > header {
+  width: calc(100% - 32px);
+  max-width: 448px;
+  margin: 16px auto 0;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--kadi);
+}
+
+body.customer-portal > header p,
+body.customer-portal .portal-payment-card label {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #49445b;
+}
+body.customer-portal #portal-brand-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  color: var(--machungwa);
+  font-size: clamp(1.75rem, 6vw, 2.25rem);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+body.customer-portal > header:not(.has-hero) {
+  background: var(--portal-card-color);
+}
+body.customer-portal > header:not(.has-hero) h1 { color: var(--machungwa); }
+body.customer-portal > header:not(.has-hero) p { color: #49445b; }
+body.customer-portal > header.has-hero p { color: #fff; }
+
+body.customer-portal #skrini-vifurushi {
+  margin-top: 12px;
+  padding: 16px;
+  background: var(--portal-card-color);
+  border-radius: 16px;
+}
+
+.portal-packages-card, .portal-payment-card { padding: 0; background: transparent; }
+.portal-packages-card .kifurushi label { background: rgba(255, 255, 255, 0.82); }
+.portal-packages-card .kifurushi input:checked+label { background: var(--machungwa-hafifu); }
+.portal-payment-card {
+  margin-top: 16px;
+}
+.portal-payment-card h2 { margin: 0 0 10px; }
+.portal-payment-card label { display: block; margin-bottom: 6px; }
+
+
+/* ---------- 4. KADI: kila section ni kadi nyeupe ---------- */
+section {
+  background: var(--kadi);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.portal-collapsible {
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: var(--kadi);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+}
+
+.portal-collapsible summary {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  color: var(--maandishi);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.portal-collapsible summary::-webkit-details-marker { display: none; }
+.portal-collapsible summary::after { content: "+"; color: var(--machungwa); font-size: 1.35rem; }
+.portal-collapsible[open] summary { border-bottom: 1px solid var(--mstari); }
+.portal-collapsible[open] summary::after { content: "−"; }
+.portal-collapsible summary:focus-visible { outline: 3px solid var(--machungwa); outline-offset: -3px; }
+.portal-detail { padding: 16px; }
+.portal-detail form { margin: 0; }
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+/* h2 ya pili ndani ya fomu (Namba ya malipo) inahitaji nafasi juu */
+form h2 {
+  margin-top: 20px;
+}
+
+section p {
+  margin: 0 0 8px;
+  color: var(--kijivu);
+}
+
+
+/* ---------- 5. VIFURUSHI: radio inageuka kuwa kadi ---------- */
+
+#orodha-vifurushi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#orodha-vifurushi > p { grid-column: 1 / -1; }
+
+.kifurushi {
+  position: relative;
+  /* ili radio iliyofichwa ibaki ndani ya kadi hii */
+  min-width: 0;
+}
+
+/* Tunaficha kiduara cha radio, lakini kinabaki kikifanya kazi
+   (keyboard na simu bado zinakiona). */
+.kifurushi input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* Label ndiyo inayoonekana: kisanduku kikubwa cha kugusa */
+.kifurushi label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 64px;
+  padding: 7px 8px;
+  border: 2px solid var(--mstari);
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.kifurushi-jina { color: #34235f; font-size: 0.95rem; font-weight: 750; line-height: 1.25; }
+.kifurushi-bei { color: var(--machungwa-giza); font-size: 1rem; line-height: 1.25; font-weight: 750; }
+
+/* "input:checked + label" inamaanisha:
+   label iliyo karibu na input iliyochaguliwa. Hapa ndipo uchawi ulipo. */
+.kifurushi input:checked+label {
+  border-color: var(--machungwa);
+  background: var(--machungwa-hafifu);
+  box-shadow: 0 0 0 2px var(--machungwa);
+}
+
+/* Mteja anayetumia keyboard aone ameelekea wapi */
+.kifurushi input:focus-visible+label {
+  outline: 3px solid var(--machungwa);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 6. FOMU: namba ya simu na muamala ---------- */
+
+/* "form > label" ni label zilizo moja kwa moja ndani ya form
+   (si zile za vifurushi, ambazo ziko ndani ya .kifurushi) */
+form>label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--kijivu);
+  font-size: 0.9rem;
+}
+
+input[type="tel"],
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid var(--mstari);
+  border-radius: 12px;
+  font-size: 1rem;
+  /* 16px au zaidi: simu zisifanye zoom ukigusa */
+}
+
+input[type="tel"]:focus,
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--machungwa);
+}
+
+
+/* ---------- 7. VITUFE ---------- */
+button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 15px;
+  border: none;
+  border-radius: 999px;
+  /* namba kubwa = pande zote zimezungushwa */
+  background: var(--machungwa);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* :hover = kipanya kiko juu yake, :active = kinabonyezwa */
+button:hover,
+button:active {
+  background: var(--machungwa-giza);
+}
+
+
+/* ---------- 8. CHINI ---------- */
+footer {
+  padding-top: 24px;
+  padding-bottom: 32px;
+  text-align: center;
+  color: #8a8a8a;
+  font-size: 0.85rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: var(--machungwa);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+footer #portal-support { margin-top: 6px; }
+
+.portal-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111;
+}
+
+.portal-video-frame iframe,
+.portal-video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+.portal-promotion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--machungwa-hafifu);
+  background: linear-gradient(120deg, #fffaf5, #fff 72%);
+}
+.portal-promotion[hidden] { display: none; }
+
+.portal-promo-media img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.portal-promo-label {
+  margin: 0 0 4px !important;
+  color: var(--machungwa) !important;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.portal-promo-copy h2 { margin: 0 0 4px; }
+.portal-promo-copy > p:not(.portal-promo-label) { margin: 0; }
+.portal-promo-link {
+  display: inline-block;
+  margin-top: 9px;
+  color: var(--machungwa-giza);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.portal-promo-link::after { content: "  →"; }
+
+body[data-theme="aurora"] {
+  background: linear-gradient(150deg, #eaf5ff, #f5f2ff 60%, #eefcf8);
+}
+
+body[data-theme="aurora"] header p { color: #53647b; }
+body[data-theme="aurora"] section { box-shadow: 0 12px 32px rgba(55, 91, 150, 0.12); }
+
+body[data-theme="ticket"] { background: #111a35; }
+body[data-theme="ticket"] section { border-radius: 9px; }
+body[data-theme="ticket"] .kifurushi label { border-style: dashed; border-radius: 8px; }
+body[data-theme="ticket"] button { border-radius: 8px; }
+
+body[data-theme="vibrant"] {
+  background: linear-gradient(145deg, #34225f, #b44065 52%, #f17b2c);
+}
+body[data-theme="vibrant"] section { box-shadow: 0 14px 34px rgba(35, 16, 45, 0.24); }
+
+.kosa {
+  margin: 12px 0 0;
+  color: #c62828;
+  font-weight: 600;
+}
+
+.tahadhari {
+  background: var(--machungwa-hafifu);
+  border-left: 4px solid var(--machungwa);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--maandishi);
+}
+
+@media (max-width: 520px) {
+  body.customer-portal > header { margin: 12px auto 0; padding: 14px; }
+  body.customer-portal #skrini-vifurushi { padding: 14px; border-radius: 14px; }
+  header { padding-top: 18px; padding-bottom: 6px; }
+  header.has-hero { padding: 20px 16px 14px; }
+  h1 { font-size: 1.65rem; }
+  header p { font-size: 0.92rem; }
+  section { margin-top: 12px; padding: 16px; border-radius: 14px; }
+  #orodha-vifurushi { gap: 8px; }
+  .kifurushi label { padding: 6px 7px; border-radius: 11px; }
+  input[type="tel"], input[type="text"], input[type="password"] { padding: 12px; }
+  button { margin-top: 12px; padding: 13px; }
+  .portal-collapsible { margin-top: 9px; border-radius: 12px; }
+  .portal-collapsible summary { min-height: 48px; padding: 12px 14px; font-size: 0.94rem; }
+  .portal-detail { padding: 14px; }
+  .portal-promotion { gap: 10px; padding: 12px; }
+  .portal-promo-media img { width: 68px; height: 68px; }
+  .portal-promo-copy h2 { font-size: 1rem; margin-bottom: 3px; }
+  .portal-promo-copy > p:not(.portal-promo-label) { font-size: 0.88rem; }
+  .portal-promo-link { margin-top: 6px; font-size: 0.9rem; }
+  footer { padding-top: 18px; }
+}

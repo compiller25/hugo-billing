@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WiFi Yangu - Nunua Kifurushi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="customer-portal">
+
+  <header>
+    <h1 id="portal-brand-name">HUGO WIFI</h1>
+    <p id="portal-headline">Chagua kifurushi, weka namba yako ya simu, kisha thibitisha malipo kwenye simu yako.</p>
+    <p id="portal-tagline"></p>
+    <p id="portal-welcome"></p>
+  </header>
+
+  <main>
+
+    <section id="skrini-tangazo" class="portal-promotion" hidden>
+      <div id="portal-promo-media" class="portal-promo-media" hidden>
+        <img id="portal-promo-image" alt="Picha ya offer">
+      </div>
+      <div class="portal-promo-copy">
+        <p class="portal-promo-label">OFFER</p>
+        <h2 id="portal-promo-title"></h2>
+        <p id="portal-promo-message"></p>
+        <a id="portal-promo-link" class="portal-promo-link" hidden></a>
+      </div>
+    </section>
+
+    <!-- Vifurushi na namba ya simu -->
+    <section id="skrini-vifurushi">
+      <form id="fomu-malipo">
+        <div class="portal-packages-card">
+          <h2>Vifurushi</h2>
+          <p class="tahadhari">Ukinunua kifurushi kipya ukiwa na kingine kinachoendelea, muda utaongezwa, na kasi itakuwa ya kifurushi kipya.</p>
+          <div id="orodha-vifurushi"><p>Inapakia vifurushi...</p></div>
+        </div>
+
+        <div class="portal-payment-card">
+          <h2 id="kichwa-simu">Namba ya malipo</h2>
+          <label for="simu" id="maelezo-simu">Namba ya simu (M-Pesa, Mixx, Airtel, Halopesa)</label>
+          <input type="tel" id="simu" name="simu" placeholder="0712345678" required>
+          <p id="kosa" class="kosa" hidden></p>
+          <button type="submit" id="kitufe-lipa">Lipa sasa</button>
+        </div>
+      </form>
+    </section>
+
+    <details id="skrini-maelekezo" class="portal-collapsible">
+      <summary id="portal-video-title">Jinsi ya kujiunga na HUGO WIFI</summary>
+      <div class="portal-detail">
+        <p id="portal-video-message">Video ya maelekezo itaongezwa hapa hivi karibuni.</p>
+        <div id="portal-video-frame" class="portal-video-frame" hidden></div>
+      </div>
+    </details>
+
+    <!-- Vocha -->
+    <details id="skrini-vocha" class="portal-collapsible">
+      <summary>Una vocha? Gusa hapa kutumia code</summary>
+      <div class="portal-detail">
+      <form id="fomu-vocha">
+        <label for="vocha-code">Namba ya vocha</label>
+        <input type="text" id="vocha-code" name="vocha-code" placeholder="Mfano: K7MQ2XW9RT" autocomplete="off" required>
+
+        <label for="vocha-simu">Namba ya simu</label>
+        <input type="tel" id="vocha-simu" name="vocha-simu" placeholder="0712345678" required>
+
+        <p id="kosa-vocha" class="kosa" hidden></p>
+
+        <button type="submit">Tumia vocha</button>
+      </form>
+      </div>
+    </details>
+
+    <!-- Inasubiri mteja aweke PIN kwenye simu -->
+    <section id="skrini-subiri">
+      <h2>Inasubiri malipo</h2>
+      <p>Angalia simu yako. Weka namba ya siri kuthibitisha malipo.</p>
+    </section>
+
+    <!-- Malipo yamefanikiwa -->
+    <section id="skrini-mafanikio">
+      <h2>Umefanikiwa</h2>
+      <p id="ujumbe-mafanikio-mteja">Malipo yamepokelewa. Sasa unaweza kutumia intaneti.</p>
+    </section>
+
+    <!-- Malipo yameshindwa -->
+    <section id="skrini-kushindwa">
+      <h2>Malipo hayajakamilika</h2>
+      <p>Hukuweka namba ya siri au salio halitoshi. Jaribu tena.</p>
+      <button type="button" id="kitufe-rudi">Rudi nyuma</button>
+    </section>
+
+    <!-- Aliyelipa lakini hajaunganishwa -->
+    <details id="skrini-tafuta" class="portal-collapsible">
+      <summary>Umeshalipa lakini hujaunganishwa?</summary>
+      <div class="portal-detail">
+      <form id="fomu-tafuta">
+        <label for="tafuta-simu">Namba ya simu uliyolipia</label>
+        <input type="tel" id="tafuta-simu" name="tafuta-simu" placeholder="0712345678" required>
+
+        <label for="muamala">Namba ya muamala</label>
+        <input type="text" id="muamala" name="muamala" placeholder="Mfano: QWE123ABC" autocomplete="off" required>
+
+        <p id="kosa-tafuta" class="kosa" hidden></p>
+
+        <button type="submit">Tafuta malipo</button>
+      </form>
+      </div>
+    </details>
+
+  </main>
+
+  <footer>
+    <p><span id="footer-brand-name">HUGO WIFI</span> 2026</p>
+    <p id="portal-support" hidden>
+      Msaada:
+      <a id="portal-support-phone" hidden></a>
+      <span id="portal-support-separator" hidden> · </span>
+      <a id="portal-support-email" hidden></a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
