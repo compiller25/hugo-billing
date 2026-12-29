@@ -16,6 +16,7 @@ import org.springframework.stereotype.Component;
  * Pia inabeba nyongeza za muda (fidia ya pengo, vifurushi vya ziada) kwa sababu
  * ends_at ikiongezeka, gateway_until inabaki nyuma.
  */
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "app.dev-mode", havingValue = "true")
 @Component
 public class GatewaySyncJob {
 

@@ -1,0 +1,8 @@
+exec hugo {
+    wait = yes
+    program = "/usr/bin/python3 -I /opt/hugo-radius/check.py"
+    input_pairs = request
+    output_pairs = reply
+    shell_escape = no
+    timeout = 5
+}
